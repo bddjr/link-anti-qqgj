@@ -2,13 +2,23 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseAddress as parse, formatAddress, link_anti_qqgj } from '../link_anti_qqgj.js';
 
+const protocolStyles = /** @type {const} */ ([':', ':/']);
+
+/**
+ * @param {string} value
+ * @param {Parameters<typeof formatAddress>[1]} [options]
+ */
 const convert = (value, options) => formatAddress(parse(value), options);
 
+/**
+ * @param {string} value
+ * @param {Parameters<typeof formatAddress>[1]} [options]
+ */
 function roundTrip(value, options = {}) {
     const result = convert(value, options);
     const first = parse(value), pasted = parse(result);
     assert.equal(convert(result), result, `not stable: ${value} → ${result}`);
-    for (const field of ['hostname', 'port', 'bracketed', 'userinfo', 'networkPrefix']) {
+    for (const field of /** @type {const} */ (['hostname', 'port', 'bracketed', 'userinfo', 'networkPrefix'])) {
         assert.equal(pasted[field], first[field], `${field} changed: ${value} → ${result}`);
     }
     assert.equal(decodeURIComponent(pasted.hash), decodeURIComponent(first.hash));
@@ -37,8 +47,8 @@ test('old double-slash results normalize to the available single-slash style', (
 });
 
 test('restores protocol and dot selections and strips invisible separators from old results', () => {
-    for (const protocolStyle of [':', ':/']) {
-        for (const dot of ['｡', '．', '。']) {
+    for (const protocolStyle of protocolStyles) {
+        for (const dot of /** @type {const} */ (['｡', '．', '。'])) {
             const options = { protocolStyle, dot };
             const formatted = roundTrip('https://a.中国:0080/a?x=1#top', options);
             assert.equal(formatted, `https${protocolStyle}a${dot}中国:0080/a?x=1#top`);
@@ -63,12 +73,12 @@ test('parses all six fields independently, keeping default ports, query bytes an
 });
 
 test('distinguishes IPv6 colons from explicit ports, including compressed ends', () => {
-    for (const ipv6Colon of ['：', '︓']) {
+    for (const ipv6Colon of /** @type {const} */ (['：', '︓'])) {
         for (const host of ['::', '::1', '1::', '[::]', 'fe80::1', '2001:db8::8080', '::ffff:192.0.2.1']) {
             assert.equal(roundTrip(host, { ipv6Colon }), host.replaceAll(':', ipv6Colon));
             assert.equal(parse(host).port, '');
         }
-        for (const protocolStyle of [':', ':/']) {
+        for (const protocolStyle of protocolStyles) {
             const formatted = roundTrip('https://[2001:db8::1]:8080/a?x=::#::', { protocolStyle, ipv6Colon });
             assert.equal(formatted, `https${protocolStyle}[${'2001:db8::1'.replaceAll(':', ipv6Colon)}]:8080/a?x=::#::`);
         }
@@ -83,7 +93,8 @@ test('distinguishes IPv6 colons from explicit ports, including compressed ends',
 
 test('IPv4 integer representations round-trip without sign extension or port changes', () => {
     const expected = { decimal: '2130706433', hex: '0x7f000001', octal: '017700000001' };
-    for (const [ipv4Format, host] of Object.entries(expected)) {
+    for (const ipv4Format of /** @type {(keyof typeof expected)[]} */ (Object.keys(expected))) {
+        const host = expected[ipv4Format];
         const url = roundTrip('http://127.0.0.1:80/p', { ipv4Format });
         assert.equal(url, `http:/${host}:80/p`);
         assert.equal(convert(url, { ipv4Format: 'dotted' }), 'http:/127｡0｡0｡1:80/p');
@@ -116,7 +127,7 @@ test('complex URL keeps outer and nested ports and all six component boundaries 
     assert.equal(result, 'https:/www｡example｡com:443/example%2Ecom?mirror=https%3A//cdn%2Eexample%2Enet:8080/v1%2E2/guide%2Epdf'
         + '&next=https%3A//example%2E中国:9443/a%2Eb&file=report%20v2%2Epdf#/preview/https%3A//img%2Eexample%2Eorg:9000/map%2Epng?from=web%2Eexample');
     const original = parse(input), pasted = parse(result);
-    for (const field of ['pathname', 'search', 'hash']) {
+    for (const field of /** @type {const} */ (['pathname', 'search', 'hash'])) {
         assert.equal(decodeURIComponent(pasted[field]), decodeURIComponent(original[field]));
     }
 });

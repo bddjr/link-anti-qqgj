@@ -1,4 +1,4 @@
-interface LinkOptions {
+export interface LinkOptions {
     keepProtocol: boolean;
     protocolStyle: ':' | ':/';
     dot: '｡' | '．' | '。';
@@ -7,7 +7,7 @@ interface LinkOptions {
     description: string | null;
 }
 
-interface ParsedAddress {
+export interface ParsedAddress {
     kind: 'empty' | 'text' | 'relative' | 'domain' | 'ipv4' | 'ipv6';
     original: string;
     protocol: string;

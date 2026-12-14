@@ -6,70 +6,179 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>链接防Q群管家撤回</title>
     <meta name="keywords"
-        content="q群管家,撤回链接,防撤回,链接防撤回,链接防q群管家撤回,链接防q群管家,q群管家撤回,q群管家撤回链接,q群管家撤链接,防止q群管家撤回,防止q群管家撤回链接,怎么防止q群管家撤回,怎么防止q群管家撤回链接,如何防止q群管家撤回,如何防止q群管家撤回链接,q群管家撤回链接怎么办,q群管家会撤回链接,q群管家会撤回链接怎么办,链接被q群管家撤回,链接被q群管家撤回怎么办,防止链接被q群管家撤回,怎么防止链接被q群管家撤回,如何防止链接被q群管家撤回,链接防管家,链接防管家撤回,qqunguanjia,link-anti-qqgj,qqgj,bddjr,半岛的蒟蒻,bandaodejuruo">
+        content="q群管家,撤回链接,防撤回,链接防撤回,链接防q群管家撤回,链接防q群管家,q群管家撤回,q群管家撤回链接,q群管家撤链接,防止q群管家撤回,防止q群管家撤回链接,怎么防止q群管家撤回,怎么防止q群管家撤回链接,如何防止q群管家撤回,如何防止q群管家撤回链接,q群管家撤回链接怎么办,q群管家会撤回链接,q群管家会撤回链接怎么办,链接被q群管家撤回,链接被q群管家撤回怎么办,防止链接被q群管家撤回,怎么防止链接被q群管家撤回,如何防止链接被q群管家撤回,链接防管家,链接防管家撤回,qqunguanjia,link-anti-qqgj,qqgj,qq,oicq,bddjr,半岛的蒟蒻,bandaodejuruo">
     <meta name="description" content="还在为Q群管家会撤回链接而感到烦恼？快试试这款工具吧！">
 
     <link rel="icon" href="icon.webp">
-    <link rel="modulepreload" href="link_anti_qqgj.js">
-    <script type="module" src="index.js"></script>
     <link rel="stylesheet" href="index.css">
+    <script defer src="link_anti_qqgj.js"></script>
+    <script defer src="index.js"></script>
 </head>
 
 <body>
-    <div id="divmain">
-        <div id="divmain2">
-            <h1><img class="h1img" src="icon.webp" alt="" /> 链接防Q群管家撤回</h1>
+    <header class="row">
+        <h1><img src="icon.webp" alt="" width="42" height="42">链接防 Q 群管家撤回</h1>
+        <a href="https://github.com/bddjr/link-anti-qqgj" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+            </svg>
+            GitHub
+        </a>
+    </header>
+    <main>
+        <noscript>请启用 JavaScript 以使用链接转换。</noscript>
+        <section class="panel converter" aria-label="链接转换">
+            <div class="row">
+                <label class="heading" for="inputlink">输入链接</label>
+                <div class="examples" role="group" aria-label="试用示例">
+                    <span>示例</span>
+                    <button type="button" data-example="https://bddjr.github.io/link-anti-qqgj/">项目主页</button>
+                    <button type="button" data-example="https://example.com">域名</button>
+                    <button type="button" data-example="http://127.0.0.1:8080/">IPv4</button>
+                    <button type="button" data-example="https://[2001:db8::1]:8080/a?x=1#top">IPv6</button>
+                    <button type="button" data-example="https://example.中国/redirect?url=https://example.xn--fiqs8s/docs">嵌套网址</button>
+                    <button type="button" title="路径中包含 example.com，查询参数和片段中包含嵌套网址"
+                        data-example="https://www.example.com:443/example.com?mirror=https://cdn.example.net:8080/v1.2/guide.pdf&amp;next=https://example.中国:9443/a.b&amp;file=report%20v2.pdf#/preview/https://img.example.org:9000/map.png?from=web.example">复杂链接</button>
+                </div>
+            </div>
+            <textarea id="inputlink" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off"
+                placeholder="输入网址、IP，或粘贴已转换的结果">https://bddjr.github.io/link-anti-qqgj/</textarea>
+            <div class="row result-heading">
+                <label class="heading" for="outputlink">转换结果</label>
+                <div class="actions">
+                    <button id="btnRefill" type="button" title="将转换结果填回输入框">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 14-5-5 5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>回填结果</button>
+                    <button id="btnCopy" class="primary" type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>复制结果</button>
+                </div>
+            </div>
+            <textarea id="outputlink" rows="2" readonly spellcheck="false" autocomplete="off"
+                placeholder="转换结果将显示在这里"></textarea>
+            <div class="row meta">
+                <span id="parseStatus" role="status"></span>
+                <span id="copyStatus" role="status"></span>
+                <button id="toggleFields" type="button" aria-controls="fields" aria-expanded="false">解析详情</button>
+            </div>
+            <dl id="fields" hidden>
+                <dt>协议</dt><dd data-field="protocol"></dd>
+                <dt>主机</dt><dd data-field="hostname"></dd>
+                <dt>端口</dt><dd data-field="port"></dd>
+                <dt>路径</dt><dd data-field="pathname"></dd>
+                <dt>查询</dt><dd data-field="search"></dd>
+                <dt>片段</dt><dd data-field="hash"></dd>
+            </dl>
+        </section>
 
-            <p class="inputTitle">输入正常的链接：</p>
-            <input type="text" id="inputlink" class="width_need_js disable_nodrop"
-                value="https://bddjr.github.io/link-anti-qqgj/" />
+        <form id="options" class="panel" autocomplete="off">
+            <div class="row">
+                <h2 class="heading">转换选项</h2>
+                <button id="resetOptions" type="button">恢复默认</button>
+            </div>
+            <div class="grid">
+                <div>
+                    <label class="check"><input type="checkbox" name="keepProtocol" checked>保留协议头</label>
+                    <fieldset class="segments" id="protocolStyles" aria-label="协议头形式">
+                        <label><input type="radio" name="protocolStyle" value=":"><span>:</span></label>
+                        <label><input type="radio" name="protocolStyle" value=":/" checked><span>:/</span></label>
+                    </fieldset>
+                </div>
+                <div>
+                    <div id="dotLabel">域名 / IPv4 分隔点</div>
+                    <fieldset class="segments" aria-labelledby="dotLabel">
+                        <label><input type="radio" name="dot" value="｡" checked><span>｡ <small>U+FF61</small></span></label>
+                        <label><input type="radio" name="dot" value="．"><span>． <small>U+FF0E</small></span></label>
+                        <label><input type="radio" name="dot" value="。"><span>。 <small>U+3002</small></span></label>
+                    </fieldset>
+                </div>
+                <div>
+                    <label for="ipv4Format">IPv4 格式</label>
+                    <select id="ipv4Format" name="ipv4Format">
+                        <option value="dotted">点分十进制</option>
+                        <option value="decimal">十进制整数</option>
+                        <option value="hex">十六进制</option>
+                        <option value="octal">八进制</option>
+                    </select>
+                </div>
+                <div>
+                    <div id="colonLabel">IPv6 冒号 <small>端口分隔符保持英文 :</small></div>
+                    <fieldset class="segments" aria-labelledby="colonLabel">
+                        <label><input type="radio" name="ipv6Colon" value="：" checked><span>： <small>U+FF1A</small></span></label>
+                        <label><input type="radio" name="ipv6Colon" value="︓"><span>︓ <small>U+FE13</small></span></label>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row intro-options">
+                <label class="check"><input type="checkbox" name="withDescription" id="checkbox_need_description">插入介绍</label>
+                <small id="descriptionHint" role="status">介绍中会自动移除 /、\、?、# 及其变体</small>
+            </div>
+            <textarea id="inputdescription" name="description" rows="3" aria-label="介绍内容" aria-describedby="descriptionHint"
+                placeholder="输入介绍，可按回车换行" hidden disabled></textarea>
+        </form>
 
-            <p class="p_need_description">
-                <input type="checkbox" id="checkbox_need_description" />
-                <label for="checkbox_need_description">插入介绍</label>
-            </p>
-
-            <p class="inputTitle">介绍标题：</p>
-            <input type="text" id="inputdescription" class="width_need_js disable_nodrop" value="这是一个防Q群管家撤回的链接"
-                disabled />
-
-            <p class="inputTitle">生成防撤回链接：<button id="btnCopy">复制</button></p>
-            <textarea type="text" id="outputlink" class="width_need_js disable_nodrop" readonly
-                autocomplete="off"></textarea>
-            <p>链接复制后粘贴到浏览器即可正常访问。</p>
-
-            <hr />
-
-            <p style="text-align: left;">
-                绕过方案：<br />
-                <br />
-                1、将域名或ip的 . 替换为 。<br />
-                <span class="example_link_noreplace">baidu.com/s?wd=baidu</span><br />
-                <span class="example_link">baidu。com/s?wd=baidu</span><br />
-                <br />
-                2、如果需要带协议头，将协议头的双斜杠改为单斜杠<br />
-                <span class="example_link_noreplace">https://baidu.com/s?wd=baidu</span><br />
-                <span class="example_link">https:/baidu。com/s?wd=baidu</span><br />
-                <br />
-                3、遇到路径可能被识别为地址的情况，将路径的 . 或 : 的前面或后面换行<br />
-                <span class="example_link_noreplace">https://baidu.com/s?wd=127.0.0.1</span><br />
-                <span class="example_link">https:/baidu。com/s?wd=127.0.0<br />
-                    .1</span><br />
-                或者<br />
-                <span class="example_link">https:/baidu。com/s?wd=127.0.0.<br />
-                    1</span><br />
-                <br />
-                4、需要发送IPv6的链接时，将半角 : 替换成全角 ：<br />
-                <span class="example_link_noreplace">http://[::1]/</span><br />
-                <span class="example_link">http://[：：1]/</span><br />
-            </p>
-            <hr />
-            <footer>
-                <p>源码：<a href="https://github.com/bddjr/link-anti-qqgj" target="_blank"
-                        rel="noopener">https://github.com/bddjr/link-anti-qqgj</a></p>
-            </footer>
-        </div>
-    </div>
+        <section class="panel rules" aria-labelledby="rulesTitle">
+            <div class="row">
+                <h2 id="rulesTitle" class="heading">转换规则</h2>
+                <small>示例随上方选项更新，仅展示网址部分</small>
+            </div>
+            <div class="rule">
+                <div>
+                    <h3>协议头</h3>
+                    <p>默认把 <code>https://</code> 写成 <code>https:/</code>，也可以选 <code>https:</code> 或移除协议头。原链接没有协议头时不会补上。</p>
+                </div>
+                <div class="rule-example">
+                    <span>输入</span><code>https://localhost:8443</code>
+                    <span>输出</span><samp></samp>
+                </div>
+            </div>
+            <div class="rule">
+                <div>
+                    <h3>域名</h3>
+                    <p>域名里的每个点都会换成选定的分隔点。中文域名和以 <code>xn--</code> 开头的标签都保留原来的写法。</p>
+                </div>
+                <div class="rule-example">
+                    <span>输入</span><code>www.example.中国</code>
+                    <span>输出</span><samp></samp>
+                </div>
+            </div>
+            <div class="rule">
+                <div>
+                    <h3>IPv4</h3>
+                    <p>点分格式使用和域名相同的分隔点。也可以把整个地址转成十进制整数、十六进制或八进制，端口号不变。</p>
+                </div>
+                <div class="rule-example">
+                    <span>输入</span><code>127.0.0.1:8080</code>
+                    <span>输出</span><samp></samp>
+                </div>
+            </div>
+            <div class="rule">
+                <div>
+                    <h3>IPv6 与端口</h3>
+                    <p>只替换 IPv6 地址内部的冒号，端口前的英文冒号保持不变。带端口时请写成 <code>[地址]:端口</code>，避免把端口当成地址的末段。</p>
+                </div>
+                <div class="rule-example">
+                    <span>输入</span><code>[2001:db8::1]:8080</code>
+                    <span>输出</span><samp></samp>
+                </div>
+            </div>
+            <div class="rule">
+                <div>
+                    <h3>路径、查询参数与片段</h3>
+                    <p>这三部分里的 <code>.</code> 都写成 <code>%2E</code>，嵌套网址里的 <code>://</code> 写成 <code>%3A//</code>。已有的百分号编码不会重复处理。</p>
+                </div>
+                <div class="rule-example">
+                    <span>输入</span><code>/a.b?url=https://x.y#v1.2</code>
+                    <span>输出</span><samp></samp>
+                </div>
+            </div>
+            <div class="rule-notes">
+                <p><strong>插入介绍</strong>保留换行和缩进。为避免浏览器把介绍误当成路径、查询或片段，会自动移除 <code>/</code>、<code>\</code>、<code>?</code>、<code>#</code> 及其变体。</p>
+                <p><strong>回填结果</strong>将结果放回输入框，继续调整选项。点击“解析详情”可查看主机、端口等字段。</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        输入内容和转换结果均在本地处理，不会上传到服务器。
+    </footer>
 </body>
 
 </html>

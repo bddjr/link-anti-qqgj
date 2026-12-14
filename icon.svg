@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="512" height="512">
+  <title>Q 群管家</title>
+  <defs>
+    <!-- 球壳：浅蓝底色、上下明暗和边缘反光 -->
+    <radialGradient id="shell" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="135"
+                    gradientTransform="matrix(1.196 0 .356 1 23 41)">
+      <stop stop-color="#fcfffe"/>
+      <stop offset=".26" stop-color="#edf9fd"/>
+      <stop offset=".41" stop-color="#e5f2fc"/>
+      <stop offset=".56" stop-color="#dceafb"/>
+      <stop offset=".70" stop-color="#d0e3fb"/>
+      <stop offset=".85" stop-color="#bfd8fb"/>
+      <stop offset="1" stop-color="#a3c1f2"/>
+    </radialGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop offset=".055" stop-color="#efffff" stop-opacity=".55"/>
+      <stop offset=".18" stop-color="#c9defb" stop-opacity=".45"/>
+      <stop offset=".26" stop-color="#d6e8fe" stop-opacity=".35"/>
+      <stop offset=".39" stop-color="#e4f1ff" stop-opacity=".15"/>
+      <stop offset=".54" stop-color="#fcfbfe" stop-opacity=".23"/>
+      <stop offset=".65" stop-color="#deebfb" stop-opacity=".05"/>
+      <stop offset=".88" stop-color="#b4c8f2" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#a1b8e9" stop-opacity=".4"/>
+    </linearGradient>
+    <radialGradient id="rim">
+      <stop offset=".72" stop-color="#c2dbfb" stop-opacity="0"/>
+      <stop offset=".84" stop-color="#c6d9f8" stop-opacity=".07"/>
+      <stop offset=".92" stop-color="#d3dbf0" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#ebf0f1" stop-opacity=".31"/>
+    </radialGradient>
+    <radialGradient id="shine">
+      <stop stop-color="white"/>
+      <stop offset=".34" stop-color="white" stop-opacity=".8"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="skylight">
+      <stop stop-color="#f9ffff" stop-opacity=".74"/>
+      <stop offset=".43" stop-color="#f9ffff" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#f9ffff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="sphere"><circle cx="90" cy="90" r="90"/></clipPath>
+
+    <!-- 面罩：顶部玻璃反射、底部阴影与细窄包边 -->
+    <path id="visor" d="M89.8 32.91
+      C112.6 32.91 128.04 34.14 139.02 39.86 S155.12 54.87 155.12 65.7
+      C155.12 75.16 149.81 83.71 139.65 87.86 S111.31 92.98 89.8 92.98
+      C68.24 92.98 49.78 91.99 39.84 87.77 S24.21 74.92 24.21 65.7
+      C24.21 55.25 30.02 45.53 40.73 40.1 S67.12 32.91 89.8 32.91Z"/>
+    <clipPath id="glassClip"><use href="#visor"/></clipPath>
+    <radialGradient id="glass" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="116"
+                    gradientTransform="matrix(1 0 -.333 1 42.1 34)">
+      <stop offset=".055" stop-color="#ffffff"/>
+      <stop offset=".075" stop-color="#d9e0fd"/>
+      <stop offset=".09" stop-color="#bfc7ed"/>
+      <stop offset=".155" stop-color="#7c85bd"/>
+      <stop offset=".25" stop-color="#49528d"/>
+      <stop offset=".362" stop-color="#363a71"/>
+      <stop offset=".50" stop-color="#292659"/>
+      <stop offset=".65" stop-color="#1d1b42"/>
+      <stop offset=".86" stop-color="#191936"/>
+      <stop offset="1" stop-color="#161a2f"/>
+    </radialGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#161d2c" stop-opacity=".10"/>
+      <stop offset=".18" stop-color="#1a1335" stop-opacity=".04"/>
+      <stop offset=".37" stop-color="#1e1640" stop-opacity=".18"/>
+      <stop offset=".55" stop-color="#221a41" stop-opacity=".36"/>
+      <stop offset=".68" stop-color="#201b3a" stop-opacity=".46"/>
+      <stop offset=".80" stop-color="#181633" stop-opacity=".65"/>
+      <stop offset=".9" stop-color="#11112c" stop-opacity=".84"/>
+      <stop offset=".95" stop-color="#0f0e29" stop-opacity=".98"/>
+      <stop offset="1" stop-color="#0f0e29"/>
+    </linearGradient>
+    <linearGradient id="bezel">
+      <stop offset=".15" stop-color="#323568"/>
+      <stop offset=".5" stop-color="#1c1949"/>
+      <stop offset="1" stop-color="#100b34"/>
+    </linearGradient>
+    <linearGradient id="lowerEdge" x2="0" y2="1">
+      <stop offset=".37" stop-color="#332860" stop-opacity="0"/>
+      <stop offset=".68" stop-color="#30275d" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#221947"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset=".43" stop-color="#ffe2ef" stop-opacity=".3"/>
+      <stop offset=".5" stop-color="#ffe2ef" stop-opacity=".19"/>
+      <stop offset=".6" stop-color="#ffe2ef" stop-opacity=".1"/>
+      <stop offset=".7" stop-color="#ffe2ef" stop-opacity=".05"/>
+      <stop offset=".85" stop-color="#ffe2ef" stop-opacity=".014"/>
+      <stop offset="1" stop-color="#ffe2ef" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g clip-path="url(#sphere)">
+    <rect width="180" height="180" fill="url(#shell)"/>
+    <rect width="180" height="180" fill="url(#light)"/>
+    <rect width="180" height="180" fill="url(#rim)"/>
+    <ellipse rx="50" ry="29" transform="translate(36 24) rotate(-34)" fill="url(#skylight)"/>
+    <ellipse rx="20" ry="3.9" transform="translate(43 23) rotate(-36)" fill="url(#shine)"/>
+    <ellipse cx="150" cy="74" rx="17" ry="28" fill="url(#shine)" opacity=".35"/>
+  </g>
+  <use href="#visor" x=".5" y=".65" fill="white" stroke="white" stroke-width="1.35" opacity=".8"/>
+  <g clip-path="url(#glassClip)">
+    <rect x="24" y="32" width="132" height="62" fill="url(#glass)"/>
+    <rect x="24" y="32" width="132" height="62" fill="url(#shade)"/>
+    <ellipse rx="12.5" ry="2.1" transform="translate(47 39.4) rotate(-23)" fill="url(#shine)"/>
+    <use href="#visor" fill="none" stroke="url(#lowerEdge)" stroke-width="4.7"/>
+    <use href="#visor" fill="none" stroke="url(#bezel)" stroke-width="2.6"/>
+  </g>
+  <g fill="url(#halo)">
+    <ellipse cx="54.1" cy="64.1" rx="23" ry="23.8"/>
+    <ellipse cx="125.6" cy="64.05" rx="23" ry="23.8"/>
+  </g>
+  <g fill="#fdfcfc">
+    <ellipse cx="54.1" cy="64.1" rx="10.1" ry="10.45"/>
+    <ellipse cx="125.6" cy="64.05" rx="10" ry="10.3"/>
+  </g>
+</svg>
